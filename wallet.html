@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BRVX Wallet</title>
+  <style>
+    body{
+      background:#050816;
+      color:#fff;
+      font-family:Arial,sans-serif;
+      padding:24px;
+      margin:0;
+    }
+    .container{
+      max-width:800px;
+      margin:0 auto;
+    }
+    h1{
+      color:#3ea6ff;
+      text-align:center;
+    }
+    .card{
+      background:#0d1328;
+      border:1px solid #1f4d8f;
+      border-radius:16px;
+      padding:20px;
+      margin-top:20px;
+    }
+    button{
+      background:#3ea6ff;
+      color:#000;
+      border:none;
+      padding:14px 18px;
+      border-radius:10px;
+      font-weight:bold;
+      width:100%;
+      font-size:16px;
+    }
+    .mono{
+      word-break:break-word;
+      font-family:monospace;
+      color:#c8e2ff;
+    }
+    .label{
+      color:#8ec8ff;
+      margin-top:16px;
+      font-weight:bold;
+    }
+    .warn{
+      color:#ffd27a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>BRVX Wallet</h1>
+
+    <div class="card">
+      <p>Gerador simples de carteira local da BRVX.</p>
+      <p class="warn">Guarde a chave privada em segurança. Quem tiver essa chave controla a carteira.</p>
+      <button onclick="generateWallet()">Gerar carteira</button>
+
+      <div class="label">Chave privada</div>
+      <div id="privateKey" class="mono">—</div>
+
+      <div class="label">Chave pública</div>
+      <div id="publicKey" class="mono">—</div>
+
+      <div class="label">Endereço BRVX</div>
+      <div id="address" class="mono">—</div>
+    </div>
+  </div>
+
+  <script>
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function randomHex(bytes = 32) {
+      const array = new Uint8Array(bytes);
+      crypto.getRandomValues(array);
+      return Array.from(array).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function generateWallet() {
+      const privateKey = randomHex(32);
+      const publicKey = await sha256Hex(privateKey);
+      const addressHash = await sha256Hex(publicKey);
+      const address = "BRVX" + addressHash.slice(0, 32);
+
+      document.getElementById("privateKey").textContent = privateKey;
+      document.getElementById("publicKey").textContent = publicKey;
+      document.getElementById("address").textContent = address;
+    }
+  </script>
+</body>
+</html>

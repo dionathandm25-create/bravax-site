@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BravaX (BRVX)</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #050816;
+      color: #ffffff;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 0 50px;
+    }
+
+    header.hero {
+      text-align: center;
+      padding: 40px 0 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(62, 166, 255, 0.12);
+      border: 1px solid #1f4d8f;
+      color: #7cc4ff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 54px;
+      color: #3ea6ff;
+    }
+
+    .subtitle {
+      font-size: 22px;
+      margin: 16px auto 0;
+      max-width: 760px;
+      color: #d8e9ff;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      border: 1px solid #1f4d8f;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #3ea6ff;
+      color: #04101f;
+    }
+
+    .btn-secondary {
+      background: #0d1328;
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .section {
+      margin-top: 38px;
+    }
+
+    .section h2 {
+      font-size: 34px;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .section p.lead {
+      color: #d6e6ff;
+      line-height: 1.7;
+      font-size: 17px;
+      max-width: 850px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      background: linear-gradient(180deg, #0d1328, #111b38);
+      border: 1px solid #1f4d8f;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 0 16px rgba(20, 90, 180, 0.18);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #59b2ff;
+      font-size: 26px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #d5e7ff;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .token-line {
+      margin-top: 10px;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .highlight {
+      color: #7cc4ff;
+    }
+
+    .roadmap-step {
+      margin-bottom: 12px;
+      color: #dcecff;
+      line-height: 1.7;
+    }
+
+    .links-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .link-box {
+      display: block;
+      text-decoration: none;
+      background: #0d1328;
+      border: 1px solid #1f4d8f;
+      border-radius: 14px;
+      padding: 16px;
+      color: #dbeaff;
+    }
+
+    .link-box strong {
+      display: block;
+      color: #59b2ff;
+      margin-bottom: 6px;
+      font-size: 18px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid #163968;
+      color: #9fc7f3;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      h1 {
+        font-size: 42px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+      }
+
+      .section h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">BRVX • Blockchain própria • Proof of Work</div>
+      <h1>BravaX</h1>
+      <p class="subtitle">
+        Uma moeda digital descentralizada inspirada no modelo do Bitcoin,
+        com supply limitado, halving, mineração pública e estrutura própria de rede.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="http://127.0.0.1:5000/explorer">Abrir Explorer</a>
+        <a class="btn btn-secondary" href="wallet.html">Abrir Wallet</a>
+        <a class="btn btn-secondary" href="whitepaper.html">Whitepaper</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Visão do projeto</h2>
+      <p class="lead">
+        A BRVX foi criada para ser uma criptomoeda séria, com blockchain própria, mineração por prova de
+        trabalho, emissão limitada e política monetária inspirada em ativos escassos. O objetivo é construir
+        uma base sólida para crescimento de comunidade, uso real e expansão gradual da rede.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Principais características</h2>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>100M</h3>
+          <p>Supply total máximo de <span class="highlight">100.000.000 BRVX</span>.</p>
+        </div>
+
+        <div class="card">
+          <h3>PoW</h3>
+          <p>Mineração em modelo <span class="highlight">Proof of Work</span>, inspirada em Bitcoin.</p>
+        </div>
+
+        <div class="card">
+          <h3>Halving</h3>
+          <p>Redução programada de emissão a cada <span class="highlight">210.000 blocos</span>.</p>
+        </div>
+
+        <div class="card">
+          <h3>10 min</h3>
+          <p>Tempo alvo de aproximadamente <span class="highlight">10 minutos por bloco</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tokenomics</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Fundador</h3>
+          <p>Reserva estratégica para visão de longo prazo e liderança do projeto.</p>
+          <div class="token-line">10.000.000 BRVX</div>
+        </div>
+
+        <div class="card">
+          <h3>Desenvolvimento</h3>
+          <p>Infraestrutura, melhorias da rede, ferramentas, manutenção e evolução técnica.</p>
+          <div class="token-line">15.000.000 BRVX</div>
+        </div>
+
+        <div class="card">
+          <h3>Marketing</h3>
+          <p>Expansão de comunidade, campanhas, parcerias e divulgação do ecossistema.</p>
+          <div class="token-line">15.000.000 BRVX</div>
+        </div>
+
+        <div class="card">
+          <h3>Mineração</h3>
+          <p>Distribuição pública para mineradores e crescimento orgânico da rede.</p>
+          <div class="token-line">60.000.000 BRVX</div>
+        </div>
+
+        <div class="card">
+          <h3>Recompensa inicial</h3>
+          <p>Emissão inicial definida para incentivar participação na segurança da rede.</p>
+          <div class="token-line">500 BRVX por bloco</div>
+        </div>
+
+        <div class="card">
+          <h3>Precisão</h3>
+          <p>Unidade mínima em 8 casas decimais, seguindo o padrão de ativos escassos.</p>
+          <div class="token-line">1 BRVX = 100.000.000 bravoshis</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Ferramentas da rede</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Explorer</h3>
+          <p>Visualize blocos, supply, distribuição, altura da cadeia e estado da rede BRVX.</p>
+        </div>
+
+        <div class="card">
+          <h3>Wallet</h3>
+          <p>Interface local para geração de carteira e base para uso por usuários e comunidade.</p>
+        </div>
+
+        <div class="card">
+          <h3>Nós P2P</h3>
+          <p>Estrutura inicial de rede com peers, sincronização e propagação de blocos e transações.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Roadmap inicial</h2>
+      <div class="card">
+        <div class="roadmap-step"><strong>Fase 1:</strong> blockchain própria, mineração, carteiras oficiais, premine e explorer.</div>
+        <div class="roadmap-step"><strong>Fase 2:</strong> wallet para usuários, melhoria da interface e nós públicos 24h.</div>
+        <div class="roadmap-step"><strong>Fase 3:</strong> site oficial completo, whitepaper público e comunidade inicial.</div>
+        <div class="roadmap-step"><strong>Fase 4:</strong> mineração pública ampliada, crescimento de rede e ecossistema BRVX.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Acessos rápidos</h2>
+      <div class="links-list">
+        <a class="link-box" href="http://127.0.0.1:5000/explorer">
+          <strong>Explorer BRVX</strong>
+          Acompanhe blocos, supply e estado da blockchain.
+        </a>
+
+        <a class="link-box" href="wallet.html">
+          <strong>Wallet BRVX</strong>
+          Gere uma carteira local e visualize seus dados.
+        </a>
+
+        <a class="link-box" href="whitepaper.html">
+          <strong>Whitepaper</strong>
+          Leia a proposta, arquitetura e tokenomics da BRVX.
+        </a>
+
+        <a class="link-box" href="comprar.html">
+          <strong>Página de compra</strong>
+          Página inicial com instruções de aquisição da BRVX.
+        </a>
+
+        <a class="link-box" href="minerar.html">
+          <strong>Página de mineração</strong>
+          Interface local para mineração manual ligada ao nó.
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      BravaX (BRVX) • Projeto de moeda digital com blockchain própria
+    </footer>
+  </div>
+</body>
+</html>

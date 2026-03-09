@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minerar BRVX</title>
+  <style>
+    body{
+      background:#050816;
+      color:#fff;
+      font-family:Arial,sans-serif;
+      margin:0;
+      padding:30px;
+    }
+    .container{
+      max-width:850px;
+      margin:0 auto;
+    }
+    h1{
+      color:#3ea6ff;
+      font-size:42px;
+      text-align:center;
+    }
+    .card{
+      background:#0d1328;
+      border:1px solid #1f4d8f;
+      border-radius:16px;
+      padding:22px;
+      margin-top:24px;
+    }
+    input{
+      width:100%;
+      padding:14px;
+      border-radius:10px;
+      border:1px solid #2b5ea5;
+      background:#08101f;
+      color:#fff;
+      font-size:16px;
+      margin-top:12px;
+      box-sizing:border-box;
+    }
+    button{
+      width:100%;
+      padding:15px;
+      margin-top:16px;
+      border:none;
+      border-radius:12px;
+      background:#3ea6ff;
+      color:#04101f;
+      font-weight:bold;
+      font-size:17px;
+    }
+    .mono{
+      word-break:break-word;
+      font-family:monospace;
+      color:#c8e2ff;
+    }
+    .small{
+      color:#cfe3ff;
+      line-height:1.6;
+    }
+    #result{
+      margin-top:16px;
+      white-space:pre-wrap;
+      color:#d8ebff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Minerar BRVX</h1>
+
+    <div class="card">
+      <p class="small">
+        Informe um endereço BRVX para receber a recompensa do bloco minerado.
+        Nesta fase inicial, a mineração é manual e ligada ao nó local da rede.
+      </p>
+
+      <label for="address">Endereço do minerador</label>
+      <input id="address" type="text" placeholder="Cole aqui um endereço BRVX">
+
+      <button onclick="mineBrvx()">Minerar 1 bloco</button>
+
+      <div id="result"></div>
+    </div>
+
+    <div class="card">
+      <h2>Como funciona</h2>
+      <p class="small">
+        1. Gere ou escolha uma carteira BRVX.<br>
+        2. Cole o endereço acima.<br>
+        3. Clique em minerar.<br>
+        4. A recompensa do bloco será enviada para esse endereço.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    async function mineBrvx() {
+      const address = document.getElementById("address").value.trim();
+      const result = document.getElementById("result");
+
+      if (!address.startsWith("BRVX")) {
+        result.textContent = "Informe um endereço BRVX válido.";
+        return;
+      }
+
+      result.textContent = "Minerando bloco...";
+
+      try {
+        const response = await fetch("http://127.0.0.1:5000/node/mine", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            miner_address: address
+          })
+        });
+
+        const data = await response.json();
+
+        if (data.mined) {
+          result.textContent =
+            "Bloco minerado com sucesso.\n" +
+            "Altura da cadeia: " + data.chain_height + "\n" +
+            "Mempool: " + data.mempool_size;
+        } else {
+          result.textContent = "Erro ao minerar: " + (data.error || "desconhecido");
+        }
+      } catch (error) {
+        result.textContent = "Erro de conexão com o nó BRVX.";
+      }
+    }
+  </script>
+</body>
+</html>
